@@ -141,7 +141,7 @@ body.immersive #shop{position:fixed;inset:0;height:100dvh;padding:0;background:#
 @media(max-width:620px){dialog[open]:has(.wide){width:98vw;padding:15px}dialog:has(.wide) .wide{width:calc(100% + 30px);margin-inline:-15px}dialog:has(.wide) .rail{flex-wrap:wrap}#bigbar div{gap:4px}}
 #shop #bigbar button:hover,#shop #topline button:hover{color:#fff}
 @media(max-width:360px){#bigbar button{font-size:11px;padding:5px 7px}}
-/* Five rooms, one 16:9 stage. The controls never shrink the picture. */
+/* Nine rooms, one 16:9 stage. The controls never shrink the picture. */
 #roomDock,#roomMood,#closeRoom{display:none}
 body[data-tab=shop]:not(.immersive){
  --dock:74px;
@@ -188,3 +188,5 @@ body[data-tab=shop].roomPanel:not(.immersive) #side{display:block;position:fixed
 #product .productReel{margin:20px 0;width:100%;height:clamp(245px,42dvh,420px);background:#251c15;overflow:hidden;border-radius:9px}
 #product canvas.reel{object-fit:contain}
 .reel:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+#roomList{min-width:0;overflow-x:auto;scrollbar-width:none}#roomList button{flex:none}
+@media(max-width:920px){#roomList{gap:18px;justify-content:flex-start}}

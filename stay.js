@@ -11,10 +11,10 @@ function extras(){
  const n=s.i,k=n-10,m=n===9
  $('#stage').classList.toggle('low',n>4&&n<9)
  $('#stage').dataset.no=n
- $('#series').innerHTML=n<5||m?'':chip('사계절','switchRoom(10)',k>=0)+chip('기존 공간','switchRoom(5)',k<0)+chip('스테이 예약','stay()')+chip('스테이 안내','openStayChat()')
+ $('#series').innerHTML=n<10?'':chip('스테이 예약','stay()')+chip('스테이 안내','openStayChat()')
  let html=''
  if(k>=0){
- $('#edition').textContent='Jeju Seasons'
+ $('#edition').textContent='Jeju Stay'
  html='<small>DALBAM  STAY　/　0'+(k+1)+'</small><div class="rail">'+chip(lists[seasons[k][4]][0],'playlist('+seasons[k][4]+');mixer()')+chip('객실 제품','suiteGoods('+k+')')+chip('이 방 찜','keepRoom()')+chip('이 방에서 잠들기','routine('+seasons[k][4]+')')+'</div>'
  }
  if(m){
@@ -25,7 +25,7 @@ function extras(){
  html+=['exposure','warm'].map((f,i)=>'<label>'+['제품 밝기','따뜻함'][i]+'<input type="range" min="'+(i?0:50)+'" max="'+(i?80:145)+'" value="'+(s[f]??(i?0:100))+'" oninput="s.'+f+'=+this.value;render()"></label>').join('')
  }
  }
- if(db.favRoom&&n>=5&&!m)html+='<button class="chip" onclick="recallRoom()">저장한 풍경과 소리 불러오기</button>'
+ if(db.favRoom&&n>=10)html+='<button class="chip" onclick="recallRoom()">저장한 풍경과 소리 불러오기</button>'
  $('#more').innerHTML=html
 }
 function keepRoom(){db.favRoom={i:s.i,h:s.h,w:s.w,mix:mixPlaying?levels.slice():lists[seasons[s.i-10][4]][1].slice()};persist();extras();notice('풍경과 소리를 저장했어요.')}

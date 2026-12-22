@@ -8,7 +8,7 @@ function page(name,i){
  if(typeof endRoutine==='function' && window.resting)endRoutine()
  if(dialog.open)dismiss()
  cancel()
- if(s.i!==9)lastRoom[s.i<5?'shop':'jeju']=s.i
+ if(s.i!==9)lastRoom[s.i<10?'shop':'jeju']=s.i
  if(name!=='morning')reelState.get(vid)?.stop()
  document.body.dataset.tab=name
  document.querySelectorAll('nav button').forEach(b=>{if(b.dataset.page===name)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')})
@@ -19,7 +19,7 @@ function page(name,i){
  }
  if(name==='morning')rollFilm()
  if(name==='mood')book.home()
- if(name==='night')sky()
+ if(name==='night'){sky();window.nightInvite?.()}
  else cancelAnimationFrame(frame)
 }
 document.addEventListener('click',e=>{let a=e.target.closest('a[href^="#"]');if(a){e.preventDefault();page(a.hash.slice(1))}})

@@ -10,7 +10,7 @@ dialog.onclose=()=>{if(dialog.open)return;$('#body').replaceChildren();$('#toast
 function jump(id){page(id)}
 function menu(){
  modal('달밤',[
- ['밤의 방','Night',"jump('night')"],['아침의 방','Morning',"jump('morning')"],['공간 둘러보기','Rooms','visit(0)'],['제주 사계절','Jeju','visit(10)'],['달밤 스테이','Stay','stay()'],['수면 루틴','Sleep','routine()'],['스테이 안내','Guide','openStayChat()'],['사운드 믹서','Playlist','mixer()'],['내 방 꾸미기','My Studio',"page('mine')"],['내 방 보관함','My Room','saved()'],['제품 컬렉션','Collection',"jump('catalog')"],['찜 목록','Wishlist','favorites()'],['장바구니','Bag','basket()'],['무드북','Moodbook',"jump('mood')"]
+ ['달밤','Night',"jump('night')"],['햇살','Morning',"jump('morning')"],['공간 둘러보기','Rooms','visit(0)'],['제주 스테이','Jeju','visit(10)'],['가상 예약','Stay','stay()'],['수면 루틴','Sleep','routine()'],['스테이 안내','Guide','openStayChat()'],['사운드 믹서','Playlist','mixer()'],['제품 컬렉션','Collection',"jump('catalog')"],['찜 목록','Wishlist','favorites()'],['장바구니','Bag','basket()'],['내 방 꾸미기','My Studio',"page('mine')"],['내 방 보관함','My Room','saved()'],['무드북','Moodbook',"jump('mood')"]
  ].map(([n,e,a])=>'<button class="navitem" onclick="'+a+'">'+n+'<span>'+e+' ↗</span></button>').join(''))
 }
 const presets=[['생각이 많았어요',7,21,1,0],['몸이 지쳤어요',0,23,2,3],['혼자 있고 싶어요',8,18,0,4],['책을 읽고 싶어요',6,16,0,2],['기분 좋은 아침을 원해요',5,8,0,1]]
@@ -21,11 +21,11 @@ const blank=i=>({i,h:i===8?18:10,w:0,b:84,tone:0,sync:false,items:[],tones:{},cu
 let s=blank(0),rooms={},points=true,drag=null,ani,lastDraw=0,visible=true
 function img(url){if(!images[url]){let o=images[url]=new Image();o.onload=render;o.src=url}return images[url]}
 function switchRoom(i){rooms[s.i]=s;s=rooms[i]||blank(i);refresh()}
-function visit(i){page(i===9?'mine':i>=5?'jeju':'shop',i)}
+function visit(i){page(i===9?'mine':i>=10?'jeju':'shop',i)}
 function refresh(){
- let j=s.i>=5,r=scenes[s.i]; const mine=s.i===9
- $('#edition').textContent=mine?'My Room':j?'Jeju Edition':'Dalbam House'
- $('#views').innerHTML=mine?'':scenes.map((x,i)=>i!==9&&(i>=5)===j&&(i>=10)===(s.i>=10)?'<button class="'+(i===s.i?'current':'')+'" onclick="switchRoom('+i+')"><img src="'+x.src+'" alt="">'+x.name+'</button>':'').join('')
+ let j=s.i>=10,r=scenes[s.i]; const mine=s.i===9
+ $('#edition').textContent=mine?'My Room':j?'Jeju Stay':'Dalbam House'
+ $('#views').innerHTML=mine?'':scenes.map((x,i)=>i!==9&&(i>=10)===j?'<button class="'+(i===s.i?'current':'')+'" onclick="switchRoom('+i+')"><img src="'+x.src+'" alt="">'+x.name+'</button>':'').join('')
  $('#studioBtns').hidden=!mine;$('#pins').hidden=mine;$('#views').hidden=mine
  $('#guide').textContent=mine?'사진 속 제품을 눌러 편집하거나 드래그하세요. 침구와 소품은 받침 가구를 따라 이동해요.':'빛나는 점을 눌러 제품을 확인하세요. 내 방에 적용하면 제주 바다를 배경으로 직접 배치할 수 있어요.'
  if(mine)panel();if(window.stayReady)extras()
@@ -52,7 +52,7 @@ const cutouts={
 function render(){
  cancelAnimationFrame(ani)
  let r=scenes[s.i],o=img(s.personal&&s.i===9?window.ownURL||r.src:r.src),g=cx,w=1440,h=810
- let res=s.personal?1920:s.i>4&&s.i<9?828:1672
+ let res=s.personal?1920:1672
  if(cv.width!==res){cv.width=res;cv.height=Math.round(res*9/16)}
  g.setTransform(res/w,0,0,cv.height/h,0,0);g.imageSmoothingQuality='high'
  if(!o.naturalWidth){g.clearRect(0,0,w,h);return}

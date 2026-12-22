@@ -95,3 +95,12 @@ body.readingMood #mood:after{background:linear-gradient(#0e080657,transparent 45
 .mbRing b,.mbRing small{position:relative}
 .mbEnd{padding:28px 18px;border-radius:20px;background:#21190c70;backdrop-filter:blur(14px)}
 @media(max-width:450px){.mbEnd .mbTimes button{padding:9px 7px!important;font-size:12px!important}.mbRing{width:43vmin}.mbEnd{padding:21px 10px}}
+/* 밤의 방에서 무드북으로 잇는 안내 */
+#next{display:flex;gap:12px}
+#linger{background:var(--gold);border-color:var(--gold);color:#241405;font-weight:600}
+#linger:hover{background:var(--milk)}
+#again{display:block;pointer-events:auto;text-align:left;font-size:16px;line-height:1.7;margin:-14px 0 24px;text-shadow:0 1px 8px #000a}
+#again b{display:block;font-weight:400;color:var(--gold)}
+#linger[hidden],#again[hidden]{display:none}
+@media(max-width:1100px),(orientation:portrait){.ready #rest{display:none}}
+@media(orientation:portrait){#again{margin:4px 0 0}}

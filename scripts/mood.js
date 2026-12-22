@@ -143,6 +143,25 @@ function end(){
  writing='';check='';$('#mood textarea').oninput=e=>writing=e.target.value
 }
 function reflect(n,b){check=n;b.parentNode.querySelectorAll('button').forEach(el=>el.setAttribute('aria-pressed',el===b))}
+// 밤의 방에서 무드북으로 잇는 안내. 저장한 기록이 있을 때만 지난번 장소를 말한다.
+const byWeather=[0,2,4]
+let greeted=false
+function linger(){
+ const i=byWeather[weather]
+ greeted=true;page('mood');type=[0,1,2,3,4].reduce((a,b)=>rec(i).affinity[b]>rec(i).affinity[a]?b:a,0)
+ mins=3;reset(i);home();begin(true)
+}
+function again(){greeted=true;page('mood')}
+window.nightInvite=()=>{
+ const ready=on&&changed,r=records[0],m=r&&rec(r.chosen),el=$('#again')
+ if(ready)greeted=true
+ $('#linger').hidden=!ready
+ $('#copy').classList.toggle('ready',ready)
+ el.hidden=greeted||!m
+ if(!el.hidden)el.innerHTML=r.date===new Date().toLocaleDateString('ko-KR')?'오늘 '+m.place+'에서 쉬었어요.<b>한 번 더 쉬어 갈까요? →</b>':'지난번엔 '+m.place+'에서 쉬었어요.<b>오늘 기분은 어떤가요? →</b>'
+}
+$('#linger').onclick=linger;$('#again').onclick=again
+nightInvite()
 window.book={home,exit,pick,duration,tune,level,choose,recs,keep,saved,replay,remove,letters,read,start:()=>begin(),end,reflect,silence,pause,hide,focusStart(){task=$('#mbTask').value;begin(true)},apply(){dismiss();home()},defaults(){reset(chosen);tune()},weather(i){config.weather=i;home();tune()},skip(){flight?.abort()}}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&state==='play'&&!dialog.open&&here()==='mood'){if(root.classList.contains('bare'))hide();else end()}})
 })()

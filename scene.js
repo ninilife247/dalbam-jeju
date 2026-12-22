@@ -116,7 +116,7 @@ stories.push(...fieldNotes)
 // Room gallery shares its canvas and product coordinates with the journal.
 const roomDock=document.createElement('div')
 roomDock.id='roomDock'
-roomDock.innerHTML='<div id="roomList">'+scenes.slice(0,5).map((r,i)=>'<button onclick="switchRoom('+i+')" aria-label="'+r.name+'">'+['침실','거실','서재','욕실','테라스'][i]+'</button>').join('')+'</div><div id="roomActions"><button id="fitRoom" onclick="roomFit()">전체 구도</button><button id="roomExpand" onclick="enterScene()">큰 화면 ↗</button><button id="roomSettings" aria-controls="side" aria-expanded="false" onclick="roomPanel()">공간 설정</button></div>'
+roomDock.innerHTML='<div id="roomList">'+scenes.slice(0,9).map((r,i)=>'<button onclick="switchRoom('+i+')" aria-label="'+r.name+'">'+(['침실','거실','서재','욕실','테라스'][i]||r.name)+'</button>').join('')+'</div><div id="roomActions"><button id="fitRoom" onclick="roomFit()">전체 구도</button><button id="roomExpand" onclick="enterScene()">큰 화면 ↗</button><button id="roomSettings" aria-controls="side" aria-expanded="false" onclick="roomPanel()">공간 설정</button></div>'
 $('#shop').append(roomDock)
 $('#side').insertAdjacentHTML('afterbegin','<button id="closeRoom" aria-label="공간 설정 닫기" onclick="roomPanel(false)">×</button>')
 $('#tools').insertAdjacentHTML('afterend','<div id="roomMood" class="rail"><button class="chip" onclick="moods()">무드북</button><button class="chip" onclick="mixer()">사운드 믹서</button></div>')
@@ -129,9 +129,10 @@ function roomFit(){document.body.classList.toggle('allRoom');layoutRooms()}
 function layoutRooms(){
  if(here()!=='shop'||document.body.classList.contains('immersive'))return
  $('#fitRoom').textContent=document.body.classList.contains('allRoom')?'확대':'전체 구도'
- const list=$('#roomList').children
- for(let k=0;k<5;k++)list[k].setAttribute('aria-pressed',String(k===s.i))
- viewport.scrollLeft=Math.round((viewport.scrollWidth-viewport.clientWidth)*[.55,.62,.55,.53,.52][s.i])
+ const box=$('#roomList'),list=box.children,cur=list[s.i]
+ for(let k=0;k<9;k++)list[k].setAttribute('aria-pressed',String(k===s.i))
+ if(cur)box.scrollLeft=cur.offsetLeft-box.offsetLeft-(box.clientWidth-cur.offsetWidth)/2
+ viewport.scrollLeft=Math.round((viewport.scrollWidth-viewport.clientWidth)*([.55,.62,.55,.53,.52][s.i]??.5))
 }
 new MutationObserver(()=>{roomPanel(false);layoutRooms()}).observe(document.body,{attributes:true,attributeFilter:['data-tab']})
 new MutationObserver(layoutRooms).observe(stageEl,{attributes:true,attributeFilter:['data-no']})
