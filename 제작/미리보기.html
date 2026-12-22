@@ -1,0 +1,7 @@
+<!doctype html><html lang="ko"><meta charset="utf8"><meta name="viewport" content="width=device-width"><title>달밤 조명 미리보기</title>
+<style>body{margin:0;background:#1d1815;color:#f3e9dc;font:16px/1.5 'Malgun Gothic',sans-serif;height:100dvh;display:flex;flex-direction:column}#v{flex:1;min-height:0;display:flex;padding:16px 16px 0}img{margin:auto;max-width:100%;max-height:100%;border-radius:8px}nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:14px}button,a{font:inherit;color:inherit;background:none;border:1px solid #6d5a4a;border-radius:99px;padding:7px 17px;cursor:pointer;text-decoration:none}[aria-pressed=true]{background:#f0b565;color:#241a12;border-color:#f0b565}</style>
+<div id="v"><img id="i" alt=""></div><nav></nav>
+<script>const L=[['불 켠 모습','렌더1_불켠모습'],['불 끈 모습','렌더2_불끈모습'],['잘라 본 모습','렌더3_단면'],['부품 나눈 모습','렌더4_분해']],n=document.querySelector('nav')
+function go(k){i.src=L[k][1]+'.png';i.alt='달밤 조명 '+L[k][0];[...n.querySelectorAll('button')].forEach((b,j)=>b.setAttribute('aria-pressed',j===k))}
+L.forEach((x,k)=>{const b=document.createElement('button');b.textContent=x[0];b.onclick=()=>go(k);n.append(b)})
+n.insertAdjacentHTML('beforeend','<a href="달밤_조명_제작도면.pdf" target="_blank">제작 도면</a>');go(0)</script></html>
