@@ -1,0 +1,9 @@
+/config.js
+/config.js.*
+/tools/ai-queue/
+.env
+.env.*
+__pycache__/
+/dist/
+/*.zip
+/.claude/settings.local.json

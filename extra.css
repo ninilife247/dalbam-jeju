@@ -1,0 +1,108 @@
+html{scrollbar-color:#ae9078 #181517}
+#menu{font-size:22px;line-height:44px;padding:0 5px}
+nav{gap:2.4vw}#headright{display:flex;gap:24px}
+#mixbar{position:fixed;right:18px;bottom:18px;z-index:5;background:#221d19e8;color:white;border-radius:40px;padding:12px 18px;box-shadow:0 5px 18px #0002}
+#shop{padding-top:6vw}
+#shop h2,#journal h2,#catalog h2{font:400 clamp(32px,5vw,88px) Georgia;letter-spacing:-.045em;margin:15px 0 25px}
+#shop h3{font:400 clamp(21px,2.5vw,38px) var(--serif);margin:18px 0}
+#shop .row{flex-wrap:wrap;gap:12px}
+#shop .row a:hover,#shop button:hover,dialog button:hover{color:#9a6535}
+#shop button,dialog button{min-height:40px}
+#shop .dark,dialog .dark,#shop .sel,dialog .sel{background:#392d25;color:white}
+#shop .dark:hover,dialog .dark:hover,#shop .sel:hover,dialog .sel:hover{background:#704a31;color:white}
+.rail{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.chip,.dark,.sel{border:1px solid #826a514f;border-radius:40px;padding:10px 17px;white-space:nowrap;font-size:14px}
+#views{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:12px;margin:24px 0}
+#views button{text-align:left;font-size:14px}
+#views img{width:100%;display:block;margin-bottom:10px;aspect-ratio:1.8;object-fit:cover}
+#views .current img{outline:2px solid #b78e56;outline-offset:3px}
+#stage{position:relative;aspect-ratio:16/9;overflow:hidden;background:#291f19}
+#stage canvas,#turntable{position:static;display:block;clip-path:none;pointer-events:auto;width:100%;height:auto}
+#stage canvas{touch-action:pan-y}
+#stage .pin{background:#2d231d4d}
+#stage .pin:before{animation:none}
+#roomname{position:absolute;bottom:4%;left:3%;pointer-events:none;color:white;text-shadow:0 1px 5px black;font:italic clamp(16px,2.5vw,43px) Georgia;letter-spacing:.02em}
+#tools{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:15px;padding:18px 0;border-bottom:1px solid #a891733d}
+input[type=range]{max-width:100%}
+#clock{width:clamp(100px,17vw,370px)}
+#shop .note,.note{font-size:13px;line-height:1.7;color:#776855}
+#placed{margin-top:18px}
+#catalog,#journal{padding:7vw 0 3vw;border-top:1px solid #bfae9d80;margin-top:6vw}
+#cards{margin:30px 0;row-gap:35px}
+#cards img{width:100%;display:block;transition:.6s}
+#cards button:hover img{transform:scale(1.045)}
+#cards span{display:block;overflow:hidden}
+#cards b{display:block;margin:13px 0 5px;font-weight:500}
+#cards label{font:16px Georgia}
+#journal>div{display:grid;grid-template-columns:repeat(3,1fr);gap:25px}
+#journal img,.wide{width:100%;display:block;aspect-ratio:1.8;object-fit:cover;margin:14px 0}
+#journal button{text-align:left;font:clamp(17px,2vw,28px) var(--serif)}
+#journal button:first-child{grid-column:span 2}
+#journal button:nth-child(2) img{aspect-ratio:auto;flex:1;min-height:0;height:0}
+#journal button:nth-child(2){display:flex;flex-direction:column;align-items:start}
+dialog[open]{display:block;width:min(94vw,830px);padding:35px;overscroll-behavior:contain}
+dialog #close{position:sticky;float:right;top:0;z-index:4}
+dialog h2{font:clamp(24px,3vw,36px) var(--serif);letter-spacing:-.05em}
+dialog h3{font:20px var(--serif);margin:24px 0 10px}
+dialog .row{gap:12px;border-bottom:1px solid #856f5133;padding:12px 0}
+dialog .row img{width:62px;height:62px;object-fit:cover}
+dialog .row button{padding:6px;white-space:nowrap}
+dialog .row div{flex:1}
+dialog .row input{width:48%}
+dialog .rail{margin:13px 0}
+dialog .navitem{display:block;width:100%;padding:17px 0;text-align:left;border-bottom:1px solid #b49b803d;font:21px var(--serif)}
+dialog .navitem span{float:right;font:italic 19px Georgia;color:#87684f}
+#product{display:grid;grid-template-columns:46% 1fr;gap:25px;clear:both}
+#product section{min-width:0}
+#visual{overflow:hidden;background:linear-gradient(150deg,#ede0cf,#c4a586);aspect-ratio:1}
+#visual img{display:block;width:100%;transition:.25s}
+#turntable{touch-action:none;cursor:grab}
+#product .chip{padding:8px 12px}
+#product h2{margin:0 0 10px}
+#product .price{font:24px Georgia}
+#product label{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px}
+#product input{width:62%}
+#basket button{min-width:28px}
+#toast{position:fixed;z-index:20;bottom:6%;left:50%;transform:translateX(-50%);padding:12px 22px;border-radius:26px;background:#332921;color:white;width:max-content;max-width:92vw}
+#recommend{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+#recommend button{position:relative;padding:22px;text-align:left;background-size:cover;color:white;min-height:125px;font:20px var(--serif)}
+#recommend button:hover{color:var(--gold)}
+#mixers{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
+body:has(dialog[open]){overflow:hidden}
+@media(max-width:850px){
+nav{display:none}#headright{gap:12px}
+#shop{padding-top:42px}
+#shop .chip,#shop .dark,#shop .sel{font-size:13px;padding:9px 13px}
+#views{display:flex;overflow-x:auto;padding:5px;scrollbar-width:thin}
+#views button{flex:0 0 30%;font-size:12px}
+#stage{margin:0 -5vw}
+#stage .pin{width:32px;height:32px;min-height:32px}#stage .pin:before{width:6px;height:6px}
+#shop .rail{gap:6px}
+#cards{grid-template-columns:1fr 1fr;font-size:14px}
+#journal>div{grid-template-columns:1fr 1fr;gap:15px}
+#journal button:nth-child(2) img{aspect-ratio:1.8;flex:none;height:auto}
+#shop h2{margin:10px 0 15px}
+#catalog,#journal{padding-top:45px}
+dialog[open]{padding:20px}
+#product,#mixers{grid-template-columns:1fr}
+#visual{max-width:350px;margin:auto}
+#recommend button{font-size:16px;padding:15px}
+dialog .row{gap:6px;font-size:13px}
+dialog .row img{width:42px;height:42px}
+#clock{width:30vw}
+.end{padding-bottom:60px}
+}
+[hidden]{display:none!important}
+#pick{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}#pick button{text-align:left}#pick img{width:100%;display:block}#pick label{display:block}
+#product details video{height:250px;object-fit:contain}
+#shop img{max-width:100%}
+dialog summary{cursor:pointer;padding:10px 0}
+#menu{min-width:34px}
+@media(max-width:600px){#sound span{display:none}#shop .rail{max-width:100%}#roomname{font-size:13px}#headright{gap:6px}#shop h3{margin-bottom:0}#product{gap:10px}#stage{touch-action:none}#stage canvas{touch-action:none}}
+#shop h2,#journal h2,#catalog h2,.card strong,.num,.logo,#roomname{font-family:Georgia,'Times New Roman',serif}
+#shop h2{line-height:1.1}#shop .row{align-items:center}
+#catalog img{aspect-ratio:1;object-fit:cover}
+#journal button:nth-child(2){min-width:0}
+dialog{scrollbar-width:thin}
+#roomname{bottom:2%;left:2%}
+@media(max-width:480px){dialog .rail{gap:5px}dialog .chip,dialog .dark,dialog .sel{padding:9px 11px;font-size:13px}#shop h2{font-size:30px}#menu{font-size:19px}#mixbar{font-size:13px}#product h2{font-size:23px}#cards{gap:23px 14px}}

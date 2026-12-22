@@ -1,0 +1,12 @@
+dialog[open]:has(#stayTalk){width:min(94vw,650px)}
+#stayTalk{font-size:15px;line-height:1.65}
+#stayTalk .stBubble{color:#422e22;background:#fffcf7;border:1px solid #81593738;padding:14px 17px;border-radius:3px 18px 18px 18px;max-width:95%;width:fit-content;margin:13px 0;overflow-wrap:anywhere}
+#stayTalk .stUser{border-radius:18px 3px 18px 18px;color:#fff8ec;background:#604731;margin-left:auto}
+#stayTalk .stChips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+#stayTalk .chip,#stayTalk .dark{font-size:13px;padding:8px 13px}
+#stayTalk .chip:hover{background:#fff9ef;color:#593c27;border-color:#906637}
+#stayTalk #stAsk,#stayTalk .stEditor:not(:empty){display:flex;align-items:center;gap:7px;margin-top:16px}
+#stayTalk input,#stayTalk select{flex:1;min-width:0;max-width:100%;padding:12px;font:inherit;font-size:16px;color:#37291e;background:#fffaf2;border:1px solid #896e5559;border-radius:12px}
+#stayTalk .note{font-size:13px;margin:7px 0;color:#705946}
+#stayTalk .stSummary{font-size:14px;color:#694727;font-variant-numeric:tabular-nums}
+@media(max-width:480px){dialog[open]:has(#stayTalk){padding:15px}#stayTalk .chip,#stayTalk .dark{font-size:12px;padding:7px 10px}#stayTalk .stBubble{font-size:14px;padding:12px}}

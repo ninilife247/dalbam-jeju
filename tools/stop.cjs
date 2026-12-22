@@ -1,0 +1,6 @@
+const fs=require('node:fs'),path=require('node:path')
+const dir=path.join(__dirname,'ai-queue')
+fs.mkdirSync(dir,{recursive:true})
+if(fs.lstatSync(dir).isSymbolicLink())throw Error('대기열 폴더를 확인하세요.')
+if(!fs.existsSync(path.join(dir,'stop')))fs.writeFileSync(path.join(dir,'stop'),'',{flag:'wx'})
+console.log('중지 요청을 보냈습니다. 서버 종료 메시지를 확인하세요.')

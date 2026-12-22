@@ -1,0 +1,276 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DALBAM — 제주 에디션 · 내 방</title>
+<style>
+*{box-sizing:border-box}
+:root{--edge:5vw;--milk:#f8f3ea;--gold:#efd2a3;--serif:'Noto Serif CJK KR','Batang','AppleMyungjo',serif}
+body{margin:0;background:#090d15;color:var(--milk);font:15px system-ui,sans-serif;word-break:keep-all}
+button,a{padding:0;color:inherit;cursor:pointer;background:none;border:0;font:inherit;text-decoration:none;touch-action:manipulation}
+button:hover,a:hover{color:var(--gold)}
+button:focus-visible,a:focus-visible{outline:2px solid #c59058;outline-offset:3px}
+svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+main{height:100svh;position:relative;overflow:hidden;isolation:isolate}
+#scene{width:clamp(100vw,177.778svh,158vw);aspect-ratio:16/9;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:-2}
+#scene img,canvas,#glass,#scene:after,main:before{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#lit{opacity:0;transition:opacity 1.4s;filter:brightness(var(--lum,1)) hue-rotate(var(--tone,0deg))}
+.on #lit{opacity:1}
+#scene:after{content:"";background:linear-gradient(90deg,#04091575,transparent 62%)}
+main:before{content:"";z-index:-1;background:linear-gradient(#05081080,transparent 27%,transparent 68%,#060914a8)}
+canvas,#glass{clip-path:polygon(9% 0,41.9% 0,41.9% 60.4%,5.4% 60.8%,7.2% 40%)}
+#glass{pointer-events:auto}#glass:focus-visible{background:#fff2}
+#lamp{position:absolute;left:54%;top:41%;width:23.5%;height:39.5%;border-radius:46%;z-index:1}
+#lamp span{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-size:14px;white-space:nowrap;text-shadow:0 1px 5px #261503;display:grid;justify-items:center;gap:10px}
+#lamp span:after{content:"";height:3.8svh;width:1px;background:linear-gradient(#fff4,#fff)}
+#lamp:after,.pin:before{content:"";position:absolute;width:9px;height:9px;background:#fff8ea;box-shadow:0 0 0 8px #fff2,0 0 0 9px #fff8,0 0 20px #fff;left:50%;top:0;border-radius:50%;transform:translate(-50%,-50%);animation:glow 3s infinite}
+@keyframes glow{50%{box-shadow:0 0 0 12px #fff2,0 0 0 13px #fff6,0 0 20px #fff}}
+header,footer,.row,nav,.logo,#sound,.pill,#weather,.center{display:flex;align-items:center}
+header,footer,.row{justify-content:space-between}
+header,footer{position:absolute;left:var(--edge);right:var(--edge)}
+header{top:0;height:clamp(74px,12svh,115px);border-bottom:1px solid #ffffff29}
+.logo{font:25px Georgia,serif;letter-spacing:.15em;gap:11px}
+.logo svg{color:var(--gold);width:29px;height:29px}
+nav,.center{position:absolute;left:50%;transform:translateX(-50%);gap:3.4vw;white-space:nowrap}
+nav a{font-size:14px;padding:12px 0;color:#fffc}nav a:first-child{border-bottom:1px solid var(--gold);color:white}
+#sound{gap:10px;font-size:13px;min-height:44px}
+#sound svg{stroke-width:1.65}
+#sound[aria-pressed=true] svg{transform:scaleY(.15)}
+#copy{position:absolute;top:49%;left:9vw;transform:translateY(-50%);pointer-events:none}
+small,.center{font:11px Arial,sans-serif;letter-spacing:.26em}
+small{display:flex;align-items:center;gap:14px;color:var(--gold)}
+small:before{content:"";width:36px;height:1px;background:currentColor}
+h1,h2,h3{font:400 clamp(44px,min(4.7vw,8.6svh),106px)/1.35 var(--serif);letter-spacing:-.06em;margin:.38em 0 .7em}
+h1 em{font-style:normal;color:var(--gold)}
+.pill{border:1px solid #fff9;border-radius:40px;gap:24px;padding:15px 25px;pointer-events:auto;width:max-content;font-size:15px;transition:.4s}
+.pill:hover{background:var(--milk);color:#261a13}
+.pill b{font:22px/1 Georgia}
+#buy{pointer-events:auto;margin-top:15px;color:var(--gold);border-bottom:1px solid;padding-bottom:4px}
+footer{bottom:5svh;font-size:14px}
+#weather{gap:12px;min-height:44px}
+#dots{display:flex;gap:6px;margin-left:6px}
+i{width:5px;height:5px;border-radius:50%;background:#ffffff55}
+.active{background:var(--gold)}
+.center{flex-direction:column;gap:8px;font-size:10px}
+.center:after{content:"";height:23px;width:1px;background:#fff9}
+.num{font:italic 19px Georgia;display:flex;gap:14px;align-items:center}
+.num:after{content:"07";color:#fffa;font-size:16px}
+.num span{height:1px;background:#fff6;width:68px}
+.num span:before{content:"";display:block;background:var(--gold);height:1px;width:33%}
+#sleep{height:100svh;position:relative;display:grid;place-items:center;background:#07080d;overflow:hidden}
+#sleep:before{content:"";position:absolute;inset:0;background:linear-gradient(#07080d80,#07080da6),url(sleep.webp) center 40%/cover;filter:saturate(.6);opacity:var(--fade,.5)}
+#sleep div{position:relative;text-align:center}
+#sleep h2{font-size:clamp(27px,3.6vw,70px);line-height:1.65}
+#sleep button{margin:auto}
+#morning{height:300svh;background:#30241d}
+#cinema{height:100svh;position:sticky;top:0;display:flex;align-items:center;justify-content:space-evenly;background:linear-gradient(90deg,#221207ab,#26130348),url(day.webp) center/cover}
+#cinema article{width:43%;text-shadow:0 1px 12px #281606}
+#movie{height:87%;aspect-ratio:9/16;position:relative;background:#261d19}
+input{accent-color:#b88855;min-width:0;cursor:pointer}
+#shop,dialog{color:#37291e;background:#f6f1e8}
+#shop{padding:8vw var(--edge) 4vw}
+#shop small,dialog small{color:#906740}
+#shop h2,dialog h2{font:normal clamp(38px,5.5vw,100px) Georgia;letter-spacing:-.04em;margin:20px 0 3vw}
+#shop a:hover,#shop button:hover,dialog button:hover{color:#996135}
+#space{position:relative;margin:0 0 5vw;aspect-ratio:1672/941;overflow:hidden;background:url(day.webp) center/cover;isolation:isolate}
+.layer{position:absolute;inset:0;background:inherit;transition:.6s;pointer-events:none}
+#wood{clip-path:polygon(31% 75.5%,73% 75.5%,74% 78%,74% 87%,70% 87%,70% 83%,31% 83%)}
+#cloth{clip-path:polygon(34.6% 46.5%,47% 47%,50% 48%,63.5% 46%,65% 57.4%,35% 57.4%)}
+#shine{background:radial-gradient(ellipse 15% 28% at 79.5% 49%,#fff4c5,#ffa63280 37%,transparent 100%);opacity:0;mix-blend-mode:screen}
+#shade{position:absolute;left:0;top:0;width:22%;height:70%;background:url(day.webp) left top/auto 143%;transition:transform 1s;transform-origin:left;mask-image:linear-gradient(black 75%,transparent)}
+.pin{position:absolute;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:#22130933}
+.pin:before{top:50%}
+.pin:hover{background:#230f0880}
+#cards{display:grid;grid-template-columns:repeat(4,1fr);gap:2vw;margin:30px 0 6vw}
+.card{text-align:left}
+.photo{display:block;aspect-ratio:4/5;background-size:cover;transition:.5s}
+.card:hover .photo{filter:brightness(1.08)}
+.card strong{display:block;font:clamp(22px,2vw,38px) Georgia;margin:16px 0 6px}
+.end{border-top:1px solid #39271042;padding-top:30px}
+dialog{border:0;padding:0;width:min(850px,94vw);max-height:91svh}
+dialog::backdrop{background:#100d0ac9}
+dialog[open]{display:grid;grid-template-columns:46% 54%}
+#panel{padding:52px 9% 32px}
+#detail{background-size:cover;min-height:250px;transition:filter .4s}
+dialog h2{font-size:36px;margin:18px 0}
+p{line-height:1.8;font-size:15px}
+#close{position:absolute;right:12px;top:12px;background:#f6f1e8;border-radius:50%;width:38px;height:38px;font-size:24px}
+#options button{border:1px solid #b8a490;padding:9px 13px;margin:3px;font-size:14px;border-radius:24px}
+#options button[aria-pressed=true],#order{background:#423224;color:white}
+#options label{display:flex;justify-content:space-between;padding:8px 0}
+#order{margin-top:25px;width:100%;justify-content:center}
+#order:hover{color:#f7deb7}
+#layers{padding:15px;background:#e3cfb7;border-top:8px double #fff;border-bottom:12px solid #b29070;line-height:2}
+@media(max-aspect-ratio:6/5){
+main{background:linear-gradient(155deg,#081225,#271d19)}
+#scene{top:55%;mask-image:linear-gradient(transparent,#000 19%,#000 85%,transparent)}
+#copy{top:28%;left:7%}
+h1{font-size:min(6vw,5svh)}
+nav{display:none}
+#lamp span{font-size:12px}
+#cinema article{width:38%}
+#movie{max-width:54vw;height:auto}
+}
+@media(max-aspect-ratio:4/5){
+#copy{top:24%;left:7%;width:86%}
+h1{font-size:min(9vw,5svh);margin:.45em 0}
+#copy .pill{position:absolute;left:50%;transform:translate(-50%,-50%);top:calc(50% + 56svh)}
+#buy{position:absolute;top:calc(50% + 10svh);margin:0;font-size:13px}
+#scene{width:158vw;top:55%}
+#lamp span:after{height:2svh}
+.logo{font-size:19px;gap:6px}
+header{height:9svh}
+footer{bottom:3svh}
+.center{display:none}
+#movie{height:100%;width:100%;max-width:none}
+#cinema article{position:absolute;top:0;left:0;width:100%;padding:7svh 7vw 8svh;z-index:2;background:linear-gradient(#160a04ba,transparent);pointer-events:none}
+#cinema h2{font-size:32px}#cinema .pill{font-size:13px;padding:10px 18px}
+#cards{grid-template-columns:1fr 1fr;gap:22px 12px}
+#space{margin:15px -5vw 32px}
+#shop .row{font-size:13px}
+dialog[open]{display:block}
+#detail{min-height:26svh}
+#panel{padding:22px}
+#sleep h2{font-size:6vw}
+}
+@media(max-height:550px) and (orientation:landscape){
+header{height:15svh}h1{font-size:8svh}nav{display:none}.pill{padding:9px 16px;font-size:13px}#copy{top:51%}#lamp span{font-size:11px}footer{bottom:2svh}.center{display:none}#cinema h2{font-size:8svh}}
+@media(prefers-reduced-motion:reduce){*,:after,:before{transition:none!important;animation:none!important}}
+#shop h2{font-size:clamp(24px,5vw,85px)} #shop .row{gap:14px} #shop .row a,#reset{white-space:nowrap} #movie{overflow:hidden} @media(min-aspect-ratio:4/5) and (max-aspect-ratio:6/5){#copy{top:27%}#copy .pill{padding:10px 18px}}
+</style><link rel="stylesheet" href="extra.css">
+<link rel="stylesheet" href="tabs.css"><link rel="stylesheet" href="mood.css"><link rel="stylesheet" href="chat.css"><body inert data-tab="night"><header><a class="logo" href="#night"><svg viewBox="0 0 28 28"><path d="M22 19A12 12 0 0 1 10 3a11.5 11.5 0 1 0 13 16Z"/><path d="M20 3q0 5-4 5 4 0 4 5 0-5 4-5-4 0-4-5" fill="currentColor"/></svg>DALBAM</a>
+<nav><button data-page="night" onclick="page('night')">밤의 방</button><button data-page="morning" onclick="page('morning')">아침의 방</button><button data-page="shop" onclick="page('shop')">공간</button><button data-page="jeju" onclick="page('jeju')">제주 에디션</button><button data-page="mine" onclick="page('mine')">내 방</button><button data-page="catalog" onclick="page('catalog')">컬렉션</button><button data-page="mood" onclick="page('mood')">무드북</button></nav>
+<div id="headright"><button id="sound" aria-label="음소거" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2 10v4m4-7v10m4-14v18m4-15v12m4-10v8m4-6v4"/></svg><span>사운드 켜짐</span></button><button id="menu" aria-label="메뉴" onclick="menu()">☰</button></div></header><main id="night">
+<div id="scene"><img src="room-off.png" alt="별이 비치는 창가와 버섯 모양 조명"><img id="lit" src="room-on.png" alt=""><canvas width="1664" height="936"></canvas>
+<button id="glass" aria-label="창밖 날씨 바꾸기"></button><button id="lamp" aria-label="조명"><span>조명을 눌러보세요</span></button></div>
+
+<div id="copy"><small>01 &nbsp; NIGHT</small><h1>오늘 밤을<br>켜는 조명, <em>달밤</em></h1><button class="pill" id="rest">침대에 누워보기 <b>→</b></button><button hidden id="buy">제품 보기 ↗</button></div>
+<footer><button id="weather" aria-label="날씨 변경"><svg viewBox="0 0 24 24" id="icon"></svg><span id="name" aria-live="polite"></span><span id="dots"><i></i><i></i><i></i></span></button>
+<button class="center" onclick="page('mine')">MY ROOM</button><button onclick="routine()">수면 루틴 ☾</button></footer>
+</main>
+<section id="sleep"><div><h2>좋은 밤이<br>좋은 아침을 만듭니다.</h2><button class="pill" id="wake">아침 맞이하기 <b>↓</b></button></div></section>
+<section id="morning"><div id="cinema">
+<article><small>02 &nbsp; MORNING</small><h2>햇살이 깨우는<br>아침</h2><a class="pill" href="#shop">침실 둘러보기 <b>→</b></a></article>
+<div id="movie"><canvas class="reel" width="720" height="1280" role="button" tabindex="0"></canvas>
+</div></div></section>
+<section id="shop">
+<div id="bar"><div id="edition"></div><div class="rail"><button class="chip" onclick="moods()">무드북</button><button class="chip" onclick="mixer()">사운드 믹서</button></div></div>
+<div id="frame">
+<div id="stage"><canvas id="view" width="1440" height="810"></canvas><div id="points"></div><span id="roomname"></span></div>
+<aside id="side"><h3 id="roomtitle"></h3>
+<div class="rail" id="series"></div><div id="views"></div>
+<div id="more"></div><div id="tools"><div class="rail"><output id="time"></output><input aria-label="시간" type="range" id="clock" min="0" max="24" step=".25"><button class="chip" id="now">현재 시간</button></div><div class="rail" id="climate"></div><button id="pins" class="chip">포인트 숨기기</button></div>
+<input type="file" id="own" hidden accept="image/jpeg,image/png,image/webp"><div id="studioBtns"><div class="rail"><button class="dark" onclick="choose()">제품 추가 ＋</button><button class="chip" id="compare" onclick="compareRoom()">적용 전</button><button class="chip" onclick="undoRoom()">실행 취소</button></div>
+<div id="pieces"></div><div id="placed"></div>
+<div class="rail"><button class="chip" onclick="saveRoom()">내 방 저장</button><button class="chip" onclick="saved()">불러오기</button><button class="chip" onclick="downloadRoom()">PNG</button><button class="chip" onclick="shareRoom()">공유</button></div></div>
+<p id="guide" class="note"></p></aside></div></section>
+<div id="catalog"><small>04 &nbsp; COLLECTION</small><div class="row"><h2>Living with Dalbam</h2><div class="rail"><button class="chip" onclick="favorites()">찜 목록</button><button class="chip" onclick="basket()" id="bag">장바구니</button></div></div>
+<div id="categories" class="rail"></div><div id="cards"></div>
+<p class="note">가상 쇼룸의 예시 제품으로, 가격과 규격은 실제 판매 정보와 다릅니다.</p></div>
+<section id="mood" aria-label="무드북"></section>
+<button id="mixbar" hidden onclick="mixer()">♫ 믹서</button>
+<dialog><button id="close" aria-label="닫기">×</button><small>DALBAM &nbsp; STUDIO</small><div id="body"></div></dialog>
+<div id="toast" role="status" hidden></div>
+<script>
+
+const $=s=>document.querySelector(s), room=$('main');
+let on=false,muted=false,weather=0,changed=false,done=false;
+const names=['맑음','비','눈'];
+const icons=['<path d="M19 16A10 10 0 0 1 8 3a9.5 9.5 0 1 0 12 13Z"/><path d="M17 3v5m-2.5-2.5h5"/>','<path d="M6 14a4 4 0 0 1 0-8 6 6 0 0 1 11 1 3.5 3.5 0 0 1 1 7H6Zm2 3-1 3m6-3-1 4m6-4-1 3"/>','<path d="M12 2v20M3 7l18 10M3 17 21 7M9 4l3 3 3-3M9 20l3-3 3 3M3 10l4-1-1-4m15 9-4 1 1 4M6 19l1-4-4-1M18 5l-1 4 4 1"/>'];
+function update(){
+ room.classList.toggle('on',on);
+ $('#lamp').setAttribute('aria-pressed',on);
+ $('#name').textContent=names[weather];
+ $('#icon').innerHTML=icons[weather];
+ document.querySelectorAll('i').forEach((e,i)=>e.classList.toggle('active',weather===i));
+ $('#lamp span').textContent=on?(changed?'조명 끄기':'창문을 눌러보세요'):'조명을 눌러보세요';
+ $('#buy').hidden=!(on&&changed);
+}
+const ctx=$('canvas').getContext('2d'),reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let frame,last,particles;
+function sky(){
+ cancelAnimationFrame(frame);ctx.clearRect(0,0,720,600);
+ if(!weather)return;
+ last=performance.now();
+ particles=Array.from({length:weather===1?205:130},()=>({x:Math.random()*740,y:Math.random()*620-40,z:Math.random(),phase:Math.random()*6.28}));
+ draw(last);
+}
+function draw(now){
+ const dt=Math.min(.05,(now-last)/1000);last=now;
+ ctx.clearRect(0,0,720,600);
+ ctx.fillStyle=weather===1?'#26395288':'#889bbc33';ctx.fillRect(0,0,720,600);
+ for(const p of particles){
+  const s=.4+p.z;
+  ctx.globalAlpha=.25+.5*p.z;
+  ctx.beginPath();
+  if(weather===1){
+   p.y+=dt*820*s;p.x-=dt*112*s;
+   ctx.strokeStyle='#b0cff0';ctx.lineWidth=s;
+   ctx.moveTo(p.x,p.y);ctx.lineTo(p.x-3*s,p.y+22*s);ctx.stroke();
+  }else{
+   p.y+=dt*57*s;p.x+=dt*23*Math.sin(now/1500+p.phase);
+   ctx.fillStyle='white';ctx.arc(p.x,p.y,2.45*s,0,Math.PI*2);ctx.fill();
+  }
+  if(p.y>580||p.x<0){p.y=-32;p.x=70+Math.random()*710}
+ }
+ ctx.globalAlpha=1;
+ if(!reduced)frame=requestAnimationFrame(draw);
+}
+// 사용자 입력 뒤에만 오디오를 만든다. 날씨별로 화음, 음색, 박자를 바꾼다.
+let audio,master,bus,timer,beat;
+const scores=[
+ [[48,55,59,64],[45,52,55,60],[41,48,52,57],[43,50,57,62]],
+ [[45,52,60,64],[41,48,55,60],[48,55,62,64],[40,47,55,59]],
+ [[50,57,61,66],[43,50,57,59],[47,54,62,66],[45,52,59,64]]
+];
+function note(midi,vol,life,attack,wave='sine'){
+ const t=audio.currentTime,o=audio.createOscillator(),g=audio.createGain();
+ o.type=wave;o.frequency.value=440*2**((midi-69)/12);
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+attack);
+ g.gain.exponentialRampToValueAtTime(.0001,t+life);
+ o.connect(g).connect(bus);o.start(t);o.stop(t+life+.05);
+}
+function play(){
+ const c=scores[weather][Math.floor(beat/8)%4],n=beat%8;
+ if(n===0)c.forEach(k=>note(k,.047,8,1.25));
+ if(n!==5&&n!==7){
+  const k=c[[2,1,3,2,0,1,3,0][n]]+(weather===2?12:0);
+  note(k,.067,3,weather===2?.025:.12,weather===1?'triangle':'sine');
+  if(weather===2)note(k+12,.015,1.6,.02);
+ }
+ beat++;
+}
+function music(){
+ clearInterval(timer);
+ if(bus){
+  const old=bus;old.gain.setTargetAtTime(0,audio.currentTime,.2);
+  setTimeout(()=>old.disconnect(),1500);bus=null;
+ }
+ if(!on||muted||away||mixPlaying)return;
+ if(!audio){
+  audio=new (window.AudioContext||window.webkitAudioContext)();
+  master=audio.createGain();master.gain.value=.68;master.connect(audio.destination);
+ }
+ audio.resume();bus=audio.createGain();bus.connect(master);
+ beat=0;play();timer=setInterval(play,[780,610,960][weather]);
+}
+$('#lamp').onclick=()=>{on=!on;update();music()};
+$('#glass').onclick=$('#weather').onclick=()=>{
+ weather=(weather+1)%3;changed=true;sky();update();music();
+};
+$('#sound').onclick=()=>{
+ muted=!muted;if(muted)stopMix();$('#sound').setAttribute('aria-pressed',muted);
+ $("#sound span").textContent=muted?"사운드 꺼짐":"사운드 켜짐";
+ music();
+};
+update();
+const vid=$('#movie .reel'),film=$('#morning'),sleep=$('#sleep'),dialog=$('dialog');
+let away=false,travel=0,auto=false;
+function cancel(){travel++;auto=false}
+
+function go(el){page(el.id)}
+function wake(){go(film)}
+$('#rest').onclick=()=>{stopMix();
+ go(sleep);const id=++travel;
+ setTimeout(()=>{if(id===travel)wake()},reduced?500:2900)
+};
+$('#wake').onclick=()=>{cancel();wake()};
+if(!reduced&&matchMedia("(pointer:fine)").matches){room.onpointermove=e=>{$("#scene").style.transform="translate(-50%,-50%) scale(1.018) translate("+((.5-e.clientX/innerWidth)*.9)+"%,"+((.5-e.clientY/innerHeight)*.9)+"%)"};$("#scene").style.transition="transform .75s ease-out"}
+</script><script src="frames.js"></script><script src="player.js"></script><script src="local.js"></script><script src="data.js"></script><script src="model.js"></script><script src="sound.js"></script><script src="studio.js"></script><script src="atelier.js"></script><script src="stay.js"></script><script src="scene.js"></script><script src="data/moods.js"></script><script src="data/chat-stay.js"></script><script src="scripts/ai-client.js"></script><script src="scripts/chat.js"></script><script src="scripts/mood.js"></script></body></html>
