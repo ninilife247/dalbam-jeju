@@ -32,9 +32,11 @@ h1,h2{font-family:var(--serif);font-weight:400;letter-spacing:-.03em}
 .tap{opacity:0;transition:opacity .3s}
 .s0 .t0,.s1 .t1{opacity:1}
 
-#cover div{position:absolute;left:112px;top:120px;text-shadow:0 2px 40px #000a}
-#cover h1{font-size:290px;line-height:1.1}
-#cover p{margin-top:30px;font-size:54px}
+.logo{position:absolute;left:112px;top:84px;display:flex;align-items:center;gap:22px;font:50px Georgia,serif;letter-spacing:.15em}
+.logo svg{width:60px;height:60px;color:#f7dba7;fill:none;stroke:currentColor;stroke-width:1.4}
+#cover div{position:absolute;left:112px;top:300px;text-shadow:0 2px 40px #000a}
+#cover h1{font-size:190px;line-height:1.1}
+#cover div p{margin-top:28px;font-size:46px;line-height:1.45}
 
 #end>div{position:absolute;left:112px;top:190px;text-shadow:0 2px 40px #000a}
 #end h1{font-size:120px;line-height:1.3}
@@ -53,7 +55,8 @@ h1,h2{font-family:var(--serif);font-weight:400;letter-spacing:-.03em}
 <main id="stage">
 
 <section id="cover" aria-label="달밤 소개">
-  <img class="full" src="../room-off.png" alt="불이 꺼진 버섯 조명이 놓인 방">
+  <img class="full" src="../room-off.png" alt="불이 꺼진 조명이 놓인 방">
+  <p class="logo"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M22 19A12 12 0 0 1 10 3a11.5 11.5 0 1 0 13 16Z"/><path d="M20 3q0 5-4 5 4 0 4 5 0-5 4-5-4 0-4-5" fill="currentColor"/></svg>DALBAM</p>
   <div><h1>달밤</h1><p>제주 분위기를 담은<br>인테리어 쇼룸</p></div>
 </section>
 
@@ -65,25 +68,7 @@ h1,h2{font-family:var(--serif);font-weight:400;letter-spacing:-.03em}
     <i class="tap t0" style="left:1177px;top:355px;width:170px;height:170px"></i>
     <i class="tap t1" style="left:330px;top:102px;width:180px;height:180px"></i>
   </div>
-  <div class="band"><h2>불을 켜고, 날씨를 바꿉니다</h2><p>버섯 조명을 누르고<br>창문을 누릅니다</p></div>
-</section>
-
-<section id="rest" data-steps="1" aria-label="3분 쉬어 가기">
-  <div class="screen">
-    <img src="캡처/s03-snow.webp" alt="쉬어 가기 버튼이 나타난 첫 화면">
-    <img class="n1" src="캡처/s04-rest.webp" alt="눈 내리는 한라산을 보며 쉬는 화면">
-    <i class="tap t0" style="left:161px;top:503px;width:357px;height:89px"></i>
-  </div>
-  <div class="band"><h2>한라산을 보며 쉽니다</h2><p>이 분위기로<br>3분 쉬어 가기</p></div>
-</section>
-
-<section id="save" data-steps="1" aria-label="무드북 저장">
-  <div class="screen">
-    <img src="캡처/s05-end.webp" alt="체험을 마치고 기분을 묻는 화면">
-    <img class="n1" src="캡처/s06-saved.webp" alt="내 무드북에 저장된 화면">
-    <i class="tap t0" style="left:765px;top:658px;width:230px;height:84px"></i>
-  </div>
-  <div class="band"><h2>기록이 남습니다</h2><p>내 무드북에 저장</p></div>
+  <div class="band"><h2>불을 켜고, 날씨를 바꿉니다</h2><p>조명을 누르고<br>창문을 누릅니다</p></div>
 </section>
 
 <section id="rooms" data-steps="1" aria-label="공간과 제주 스테이">
@@ -104,6 +89,24 @@ h1,h2{font-family:var(--serif);font-weight:400;letter-spacing:-.03em}
   <div class="band"><h2>골라서 내 방에 놓습니다</h2><p>컬렉션에서 보고<br>내 방에 놓아 봅니다</p></div>
 </section>
 
+<section id="rest" data-steps="1" aria-label="3분 쉬어 가기">
+  <div class="screen">
+    <img src="캡처/s03-snow.webp" alt="쉬어 가기 버튼이 나타난 첫 화면">
+    <img class="n1" src="캡처/s04-rest.webp" alt="눈 내리는 한라산을 보며 쉬는 화면">
+    <i class="tap t0" style="left:161px;top:503px;width:357px;height:89px"></i>
+  </div>
+  <div class="band"><h2>한라산을 보며 쉽니다</h2><p>이 분위기로<br>3분 쉬어 가기</p></div>
+</section>
+
+<section id="save" data-steps="1" aria-label="무드북 저장">
+  <div class="screen">
+    <img src="캡처/s05-end.webp" alt="체험을 마치고 기분을 묻는 화면">
+    <img class="n1" src="캡처/s06-saved.webp" alt="내 무드북에 저장된 화면">
+    <i class="tap t0" style="left:765px;top:658px;width:230px;height:84px"></i>
+  </div>
+  <div class="band"><h2>기록이 남습니다</h2><p>내 무드북에 저장</p></div>
+</section>
+
 <section id="again" data-steps="0" aria-label="다시 들어왔을 때">
   <div class="screen">
     <img src="캡처/s11-again.webp" alt="오늘 제주 한라산에서 쉬었다고 알려 주는 첫 화면">
@@ -114,7 +117,7 @@ h1,h2{font-family:var(--serif);font-weight:400;letter-spacing:-.03em}
 
 <section id="end" aria-label="마무리">
   <img class="full" src="../room-off.png" alt="">
-  <img class="full lit" src="../room-on.png" alt="따뜻하게 켜진 버섯 조명이 놓인 방">
+  <img class="full lit" src="../room-on.png" alt="따뜻하게 켜진 조명이 놓인 방">
   <div><h1>눌러 보면서<br>오래 머무는 사이트</h1><p><a href="../index.html" target="_blank">달밤 열기</a></p></div>
 </section>
 
